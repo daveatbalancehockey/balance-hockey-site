@@ -14,7 +14,7 @@ body {
   margin: 0;
   font: 15px/1.6 Lato, "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
-  background: #eef1f4 url("https://cdn1.sportngin.com/attachments/background_graphic/0be9-207353973/Hockey_1-ffffff.jpg") center top / cover fixed no-repeat;
+  background: #eef1f4 url("/assets/media/Hockey_1-ffffff.jpg") center top / cover fixed no-repeat;
 }
 a { color: var(--orange); }
 img { max-width: 100%; height: auto; }

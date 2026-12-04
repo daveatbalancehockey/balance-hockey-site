@@ -1,30 +1,30 @@
 """Generates the static pages in public/ from the content below.
 
-Run `python3 build.py` after editing, then commit public/. Images still load from the
-old SportsEngine CDN (CDN dict) until they are copied into public/assets/.
+Run `python3 build.py` after editing, then commit public/. Images and PDFs live in
+public/assets/media/ (copied off the old SportsEngine CDN).
 """
 from pathlib import Path
 
-CDN = {
-    "banner_mk": "https://cdn3.sportngin.com/attachments/call_to_action/8a02-218128478/MKBalance_Update_large.png",
-    "banner_home2": "https://cdn2.sportngin.com/attachments/call_to_action/416d-216599501/converted_image_large.jpeg",
-    "about": "https://cdn4.sportngin.com/attachments/photo/2be7-207353740/shutterstock_266916179_large_large.jpg",
-    "clinic": "https://cdn3.sportngin.com/attachments/call_to_action/ccca-218129252/High_Impact_Clinic_large.png",
-    "3v3": "https://cdn3.sportngin.com/attachments/call_to_action/8690-218129390/3v3_large.png",
-    "5v5": "https://cdn2.sportngin.com/attachments/call_to_action/e3a8-218129410/5v5_large.png",
-    "klann": "https://cdn3.sportngin.com/attachments/photo/c3e6-215707158/jeremiah-headshot_2_large.jpg",
-    "chase": "https://cdn1.sportngin.com/attachments/photo/f4df-207813166/chase-headshot_large.jpg",
-    "kelton": "https://cdn2.sportngin.com/attachments/photo/07b6-215707168/kelton-v2-smaller-portraits_large.jpg",
-    "tshirt": "https://cdn3.sportngin.com/attachments/photo/a0b1-207878436/tshirt_large.png",
-    "phone": "https://cdn4.sportngin.com/attachments/photo/1ebd-207878537/phonecase_large.png",
-    "hoodie": "https://cdn4.sportngin.com/attachments/photo/e777-207885852/Hoodie_large.png",
-    "pc1": "https://cdn.marblism.com/8TPXcSEfvrG.webp",
-    "pc2": "https://cdn.marblism.com/0mCry6HFKyQ.webp",
-    "pc3": "https://cdn.marblism.com/FpxXUbXuQx5.webp",
-    "lp1": "https://cdn.marblism.com/3Q_BjjyWwtC.webp",
-    "lp2": "https://cdn.marblism.com/vSx-d5OgrcB.webp",
-    "lp3": "https://cdn.marblism.com/FDcoTW_t5ZT.webp",
-    "lp4": "https://cdn.marblism.com/AO2cQUm6vIK.webp",
+MEDIA = {
+    "banner_mk": "/assets/media/MKBalance_Update_large.png",
+    "banner_home2": "/assets/media/converted_image_large.jpeg",
+    "about": "/assets/media/shutterstock_266916179_large_large.jpg",
+    "clinic": "/assets/media/High_Impact_Clinic_large.png",
+    "3v3": "/assets/media/3v3_large.png",
+    "5v5": "/assets/media/5v5_large.png",
+    "klann": "/assets/media/jeremiah-headshot_2_large.jpg",
+    "chase": "/assets/media/chase-headshot_large.jpg",
+    "kelton": "/assets/media/kelton-v2-smaller-portraits_large.jpg",
+    "tshirt": "/assets/media/tshirt_large.png",
+    "phone": "/assets/media/phonecase_large.png",
+    "hoodie": "/assets/media/Hoodie_large.png",
+    "pc1": "/assets/media/8TPXcSEfvrG.webp",
+    "pc2": "/assets/media/0mCry6HFKyQ.webp",
+    "pc3": "/assets/media/FpxXUbXuQx5.webp",
+    "lp1": "/assets/media/3Q_BjjyWwtC.webp",
+    "lp2": "/assets/media/vSx-d5OgrcB.webp",
+    "lp3": "/assets/media/FDcoTW_t5ZT.webp",
+    "lp4": "/assets/media/AO2cQUm6vIK.webp",
 }
 
 NAV = [
@@ -43,7 +43,7 @@ SUBNAV = {
 
 
 def img(key, alt="", cls=""):
-    return f'<img src="{CDN[key]}" alt="{alt}"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} loading="lazy">'
+    return f'<img src="{MEDIA[key]}" alt="{alt}"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} loading="lazy">'
 
 
 def banner(key, alt="", href=None):
@@ -173,11 +173,11 @@ page("/coaching", "Coaching Leadership at Balance Hockey Club", "Coaching", f"""
 
 # ---------------------------------------------------------------- Parent's Corner
 POSTS = [
-    ("Why Spring is the Secret Season for New Mites", "https://cdn1.sportngin.com/attachments/document/953c-3533205/from-first-steps-to-first-games-why-spring-is-the-secret-season-for-new-mites__1_.pdf"),
-    ("Is your 10U on track? What every parent should be asking themselves.", "https://cdn4.sportngin.com/attachments/document/58b4-3527710/is-your-10u-player-on-track-age-specific-hockey-benchmarks-for-rhode-island-youth-hockey-families.pdf"),
-    ("How to Choose the Right Club?", "https://cdn3.sportngin.com/attachments/document/efb4-3527711/how-to-choose-the-best-youth-hockey-club-in-rhode-island-5-questions-every-parent-should-ask.pdf"),
-    ("Development vs. Winning: Why Hockey Teams That Focus on Character Create Better Players", "https://cdn3.sportngin.com/attachments/document/86d5-3527712/development-vs-winning-why-rhode-island-hockey-teams-that-focus-on-character-create-better-players-and-happier-kids.pdf"),
-    ("The Foundation of Greatness: Why Skating is the Most Important Skill", "https://cdn1.sportngin.com/attachments/document/74c7-3527715/the-foundation-of-greatness-why-skating-is-the-most-important-skill-in-youth-hockey-development.pdf"),
+    ("Why Spring is the Secret Season for New Mites", "/assets/media/from-first-steps-to-first-games-why-spring-is-the-secret-season-for-new-mites__1_.pdf"),
+    ("Is your 10U on track? What every parent should be asking themselves.", "/assets/media/is-your-10u-player-on-track-age-specific-hockey-benchmarks-for-rhode-island-youth-hockey-families.pdf"),
+    ("How to Choose the Right Club?", "/assets/media/how-to-choose-the-best-youth-hockey-club-in-rhode-island-5-questions-every-parent-should-ask.pdf"),
+    ("Development vs. Winning: Why Hockey Teams That Focus on Character Create Better Players", "/assets/media/development-vs-winning-why-rhode-island-hockey-teams-that-focus-on-character-create-better-players-and-happier-kids.pdf"),
+    ("The Foundation of Greatness: Why Skating is the Most Important Skill", "/assets/media/the-foundation-of-greatness-why-skating-is-the-most-important-skill-in-youth-hockey-development.pdf"),
 ]
 page("/parents-corner", "The Balance Blog", "Parent's Corner", '<div class="posts">\n'
      + "\n".join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in POSTS)
