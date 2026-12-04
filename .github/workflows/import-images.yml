@@ -1,12 +1,12 @@
 # One-time copy of the images and PDFs the site still loads from SportsEngine's CDN.
-# Runs once when this file changes. Files are uploaded as the "media" artifact, then committed to public/assets/media/.
+# Runs once when this file changes. Files are pushed to the media-import branch, then merged into main.
 name: Copy images off SportsEngine
 on:
   workflow_dispatch:
   push:
     paths: ['.github/workflows/import-images.yml', 'import-urls.txt']
 permissions:
-  contents: read
+  contents: write
 jobs:
   copy:
     runs-on: ubuntu-latest
@@ -20,8 +20,11 @@ jobs:
             curl -fsSL --retry 3 "$url" -o "public/assets/media/$(basename "$url")" || echo "::warning::failed $url"
           done < import-urls.txt
           ls -la public/assets/media
-      - name: Upload
-        uses: actions/upload-artifact@v4
-        with:
-          name: media
-          path: public/assets/media
+      - name: Commit to media-import branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b media-import
+          git add public/assets/media
+          git commit -m "Copy images and PDFs from SportsEngine CDN"
+          git push -f origin media-import
