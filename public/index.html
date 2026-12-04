@@ -4,207 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balance Hockey Club of Rhode Island</title>
-<meta name="description" content="Rhode Island's most dynamic ice hockey program. Professional coaching, development opportunities, and a supportive environment.">
-<link rel="icon" href="assets/favicon.png">
+<meta name="description" content="Balance Hockey Club of Rhode Island: Rhode Island's most dynamic ice hockey program.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  /* Club colors, taken from the badge */
-  :root {
-    --navy: #0b0b0b;
-    --ice: #f6f3ef;
-    --accent: #e16c22;
-    --text: #161616;
-    --muted: #5f5a54;
-    --line: #e2ddd6;
-    --bg: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
-  h1, h2 { font-family: "Barlow Condensed", Inter, sans-serif; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; margin: 0 0 .5em; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-  header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--accent); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; text-decoration: none; }
-  .badge { width: 40px; height: auto; display: block; }
-  .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-  .hero-badge { width: min(300px, 32vw); height: auto; flex-shrink: 0; }
-  .hero h1 span { color: var(--accent); }
-  nav a { margin-left: 22px; text-decoration: none; font-size: .95rem; opacity: .9; }
-  nav a:hover { opacity: 1; text-decoration: underline; }
-
-  .hero { background: linear-gradient(160deg, #000 0%, #242424 100%); color: #fff; padding: 96px 0 88px; }
-  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); max-width: 14ch; }
-  .hero p { font-size: 1.15rem; max-width: 46ch; opacity: .9; margin: 0 0 28px; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; border: 0; padding: 14px 26px; border-radius: 6px; font: 600 1rem Inter, sans-serif; text-decoration: none; cursor: pointer; }
-  .btn.ghost { background: transparent; border: 2px solid rgba(255,255,255,.7); margin-left: 10px; }
-
-  section { padding: 72px 0; }
-  .alt { background: var(--ice); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
-  .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
-  .card p, .lede { color: var(--muted); margin: 0; }
-  .lede { max-width: 60ch; margin-bottom: 32px; font-size: 1.05rem; }
-  h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
-
-  form { display: grid; gap: 14px; max-width: 520px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; }
-  input, select, textarea { font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .status { font-size: .95rem; min-height: 1.4em; }
-
-  footer { background: var(--navy); color: #cfc8bf; border-top: 4px solid var(--accent); padding: 36px 0; font-size: .9rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
-
-  @media (max-width: 640px) {
-    nav { display: none; }
-    .hero .wrap { flex-direction: column-reverse; align-items: flex-start; }
-    .hero-badge { width: 140px; }
-    .row { grid-template-columns: 1fr; }
-    .btn.ghost { margin: 12px 0 0; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
 <header>
-  <div class="wrap">
-    <a class="brand" href="#top"><img class="badge" src="assets/badge.png" alt=""> Balance Hockey Club</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#join">Join</a>
-      <a href="#coach">Coach with us</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+  <div class="topbar"><div class="inner">
+    <a href="/"><img class="badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island"></a>
+    <a class="name" href="/">Balance Hockey Club of Rhode Island</a>
+  </div></div>
+  <nav class="menu"><div class="inner">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
+      <div class="links" id="menu-links">
+      <a href="/" class=on>Home</a>
+      <a href="/about">About</a>
+      <a href="/programs">Programs</a>
+      <a href="/coaching">Coaching</a>
+      <a href="/parents-corner">Parent's Corner</a>
+      <a href="/merch">Merch</a>
+      </div>
+  </div></nav>
+  
 </header>
+<main>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-      <h1>Rhode Island's most dynamic <span>ice hockey</span> program</h1>
-      <p>Professional coaching, real development opportunities, and a supportive environment for every player.</p>
-      <a class="btn" href="#join">Join our mailing list</a>
-      <a class="btn ghost" href="#coach">Coach with us</a>
-      </div>
-      <img class="hero-badge" src="assets/badge.png" alt="Balance Hockey Club of Rhode Island badge">
-    </div>
-  </div>
+<div class="content">
 
-  <section id="about">
-    <div class="wrap">
-      <h2>About Balance</h2>
-      <p class="lede">Balance Hockey Club is a dynamic ice hockey program built around professional coaching, player development, and a supportive team environment.</p>
-      <div class="grid">
-        <div class="card"><h3>Professional coaching</h3><p>Experienced coaches focused on skill, hockey sense, and confidence.</p></div>
-        <div class="card"><h3>Development first</h3><p>Opportunities to grow at every level, on and off the ice.</p></div>
-        <div class="card"><h3>Supportive environment</h3><p>A club culture where players and families feel at home.</p></div>
-      </div>
-    </div>
-  </section>
+<a class="banner" href="/mk10"><img src="https://cdn3.sportngin.com/attachments/call_to_action/8a02-218128478/MKBalance_Update_large.png" alt="Together for high impact summer programs" loading="lazy"></a>
+<div class="banner"><img src="https://cdn2.sportngin.com/attachments/call_to_action/416d-216599501/converted_image_large.jpeg" alt="Balance Hockey Club" loading="lazy"></div>
+<a class="btn" href="/join">Register: Join Our Mailing List</a>
+<h3>BALANCE HOCKEY CLUB</h3>
+<p>Rhode Island's most dynamic Ice Hockey Program. Experience the Balance Hockey way! A program that offers exclusive professional coaching, incredible opportunities to excel, and a unique platform to develop skills, forge connections, and achieve success in an inspiring and supportive environment.</p>
+<h3>INTERESTED IN WORKING WITH BALANCE HOCKEY CLUB?</h3>
+<p>Passionate about developing young athletes and sharing your love for the game? Balance Hockey Club is growing, and we’re looking for enthusiastic, knowledgeable ice hockey coaches to partner with!</p>
+<p>If you bring energy, leadership, and a commitment to helping players reach their full potential, we want to hear from you.</p>
+<p>Work with us and make an impact—on and off the ice.</p>
+<p>Apply today or message us for more details!</p>
+<a class="btn" href="/apply">Register: Coaching Application</a>
+<hr class="dots">
+<h3>Contact Us</h3>
+<p><strong>Balance Hockey Club</strong><br>Phone: <a href="tel:+14012919803">401-291-9803</a></p>
 
-  <section id="join" class="alt">
-    <div class="wrap">
-      <h2>Join our mailing list</h2>
-      <p class="lede">Get updates on programs, tryouts, and club news.</p>
-      <form data-form="mailing_list">
-        <div class="row">
-          <label>First name<input name="first_name" required autocomplete="given-name"></label>
-          <label>Last name<input name="last_name" required autocomplete="family-name"></label>
-        </div>
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-        <label>I am a…
-          <select name="role">
-            <option value="parent">Parent / guardian</option>
-            <option value="player">Player</option>
-            <option value="other">Other</option>
-          </select>
-        </label>
-        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <button class="btn" type="submit">Sign me up</button>
-        <p class="status" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <section id="coach">
-    <div class="wrap">
-      <h2>Coach with us</h2>
-      <p class="lede">We're growing and looking for ice hockey coaches. Tell us about yourself and we'll follow up within 5 business days.</p>
-      <!-- Placeholder fields: replace with the exact questions from the SportsEngine coaching application -->
-      <form data-form="coach_application">
-        <div class="row">
-          <label>First name<input name="first_name" required></label>
-          <label>Last name<input name="last_name" required></label>
-        </div>
-        <div class="row">
-          <label>Email<input type="email" name="email" required></label>
-          <label>Phone<input type="tel" name="phone" required></label>
-        </div>
-        <label>Role you're interested in
-          <select name="coaching_role">
-            <option>Head coach</option>
-            <option>Assistant coach</option>
-            <option>Skills / skating coach</option>
-            <option>Goalie coach</option>
-          </select>
-        </label>
-        <label>Coaching experience<textarea name="experience" rows="4" required></textarea></label>
-        <label>Coaching philosophy<textarea name="philosophy" rows="4"></textarea></label>
-        <label>Availability<textarea name="availability" rows="2"></textarea></label>
-        <label><span><input type="checkbox" name="acknowledgment" required> I confirm the information above is accurate.</span></label>
-        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <button class="btn" type="submit">Submit application</button>
-        <p class="status" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <section id="contact" class="alt">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="lede">Questions? Reach us at <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> or <a href="tel:+14012919803">401-291-9803</a>.</p>
-    </div>
-  </section>
+</div>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Balance Hockey Club of Rhode Island</span>
-    <span><a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
-  </div>
+  <span>© <span class="yr">2026</span> Balance Hockey Club of Rhode Island · <a href="tel:+14012919803">401-291-9803</a></span>
+  <span><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> · <a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
 </footer>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // Submissions go to the signup database once it's set up (step 2).
-  const ENDPOINT = "/api/signup";
-
-  document.querySelectorAll('form[data-form]').forEach(form => {
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const status = form.querySelector('.status');
-      const data = Object.fromEntries(new FormData(form));
-      data.form = form.dataset.form;
-      try {
-        if (ENDPOINT) {
-          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error(res.status);
-        }
-        form.reset();
-        status.textContent = "Thanks! We've got your submission.";
-      } catch (err) {
-        status.textContent = 'Something went wrong. Please email info@balancehockeyclub.com.';
-      }
-    });
-  });
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

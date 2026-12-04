@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Hockey Club Coaching Application</title>
+<meta name="description" content="Apply to coach with Balance Hockey Club.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header>
+  <div class="topbar"><div class="inner">
+    <a href="/"><img class="badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island"></a>
+    <a class="name" href="/">Balance Hockey Club of Rhode Island</a>
+  </div></div>
+  <nav class="menu"><div class="inner">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
+      <div class="links" id="menu-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/programs">Programs</a>
+      <a href="/coaching" class=on>Coaching</a>
+      <a href="/parents-corner">Parent's Corner</a>
+      <a href="/merch">Merch</a>
+      </div>
+  </div></nav>
+  
+</header>
+<main>
+<h1 class="page-title">Balance Hockey Club Coaching Application</h1>
+<div class="content">
+
+<p>Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. This application helps us learn about your background, coaching philosophy, and strengths. Our team will review your submission and follow up within 5 business days.</p>
+<p>Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> or call <a href="tel:+14016806538">401-680-6538</a>.</p>
+<!-- Placeholder questions: replace with the exact ones from the SportsEngine coaching application -->
+<form data-form="coach_application">
+  <div class="row">
+    <label>First name<input name="first_name" required></label>
+    <label>Last name<input name="last_name" required></label>
+  </div>
+  <div class="row">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input type="tel" name="phone" required></label>
+  </div>
+  <label>Coaching role you're interested in
+    <select name="coaching_role"><option>Head coach</option><option>Assistant coach</option><option>Skills / skating coach</option><option>Goalie coach</option></select>
+  </label>
+  <label>Coaching experience<textarea name="experience" rows="4" required></textarea></label>
+  <label>Coaching philosophy<textarea name="philosophy" rows="4"></textarea></label>
+  <label>Availability<textarea name="availability" rows="2"></textarea></label>
+  <label>Anything else we should know?<textarea name="additional_info" rows="3"></textarea></label>
+  <label style="font-weight:400"><span><input type="checkbox" name="acknowledgment" required> I confirm the information above is accurate.</span></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Submit application</button>
+  <p class="status" role="status"></p>
+</form>
+
+</div>
+</main>
+<footer>
+  <span>© <span class="yr">2026</span> Balance Hockey Club of Rhode Island · <a href="tel:+14012919803">401-291-9803</a></span>
+  <span><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> · <a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

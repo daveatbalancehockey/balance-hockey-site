@@ -1,0 +1,120 @@
+/* Matches the look of the old SportsEngine site: ice background, orange header, dark menu, white content column */
+:root {
+  --orange: #f15a22;
+  --orange-dark: #d94a14;
+  --bar: #2b2b2b;
+  --text: #555;
+  --heading: #f15a22;
+  --line: #d9d9d9;
+  --col: 968px;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  font: 15px/1.6 Lato, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #eef1f4 url("https://cdn1.sportngin.com/attachments/background_graphic/0be9-207353973/Hockey_1-ffffff.jpg") center top / cover fixed no-repeat;
+}
+a { color: var(--orange); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4 { font-family: "Titillium Web", Lato, sans-serif; color: var(--heading); line-height: 1.15; margin: 1.2em 0 .5em; }
+
+/* Header */
+.topbar { background: var(--orange); }
+.topbar .inner, .menu .inner, .subnav .inner { max-width: var(--col); margin: 0 auto; position: relative; }
+.topbar .inner { height: 40px; display: flex; align-items: center; padding-left: 110px; }
+.topbar .name { color: #fff; font: 600 12px "Titillium Web", sans-serif; text-decoration: none; }
+.badge { position: absolute; left: 12px; top: 6px; width: 72px; z-index: 5; }
+.menu { background: linear-gradient(#3a3a3a, #232323); border-bottom: 1px solid #111; }
+.menu .inner { display: flex; padding-left: 96px; flex-wrap: wrap; }
+.menu a {
+  color: #fff; text-decoration: none; font: 17px "Titillium Web", sans-serif;
+  padding: 0 15px; line-height: 54px; border-right: 1px solid rgba(255,255,255,.12);
+}
+.menu a:hover, .menu a.on { background: rgba(255,255,255,.12); }
+.subnav { background: #e6e6e6; }
+.subnav .inner { padding: 0 0 0 108px; display: flex; gap: 4px; align-items: center; min-height: 40px; font: 16px "Titillium Web", sans-serif; }
+.subnav .parent { color: #555; font-weight: 600; text-transform: uppercase; margin-right: 10px; }
+.subnav .parent::after { content: "  ›"; }
+.subnav a { color: var(--orange); text-decoration: none; padding: 8px 10px; }
+.subnav a.on { background: #f2f2f2; }
+
+/* Content column */
+main { max-width: var(--col); margin: 0 auto; background: #fff; min-height: 60vh; padding-bottom: 40px; }
+.page-title { margin: 0; padding: 30px 14px 14px; font-size: 34px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.content { padding: 10px 28px; }
+.content > h2:first-child, .content > h3:first-child { margin-top: .6em; }
+.article h2 { font-size: 46px; font-weight: 700; }
+.article h3 { font-size: 26px; }
+.article h4 { font-size: 20px; color: #333; }
+.banner { display: block; margin: 20px 0; }
+.banner img { width: 100%; display: block; }
+
+.btn {
+  display: block; background: var(--orange); color: #fff; text-decoration: none;
+  font: 600 14px "Titillium Web", sans-serif; text-transform: uppercase; padding: 10px 14px; margin: 16px 0;
+}
+.btn:hover { background: var(--orange-dark); }
+.btn::after { content: " ➜"; }
+.btn.center { text-align: center; }
+
+hr.dots { border: 0; border-top: 2px dotted var(--line); margin: 28px 0; }
+
+/* Coaches */
+.coach { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.coach img { border: 1px solid #ccc; }
+.coach h3 { font-size: 26px; margin-top: 0; text-transform: uppercase; }
+.coach .role { color: var(--orange); font-weight: 700; margin-top: -6px; }
+
+/* Merch */
+.merch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.merch img { border: 1px solid #ddd; }
+
+/* Blog list */
+.posts a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font: 600 18px "Titillium Web", sans-serif; text-decoration: none; }
+
+/* Forms */
+form { display: grid; gap: 14px; max-width: 560px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 700; font-size: 14px; color: #444; }
+input, select, textarea { font: inherit; padding: 9px 10px; border: 1px solid #bbb; border-radius: 2px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); }
+button.btn { border: 0; cursor: pointer; width: 100%; }
+.status { min-height: 1.4em; font-weight: 700; }
+.hp { position: absolute; left: -9999px; }
+
+footer { max-width: var(--col); margin: 0 auto 40px; background: #fff; border-top: 4px solid var(--orange); padding: 18px 28px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+@media (max-width: 760px) {
+  body { background-attachment: scroll; }
+  .topbar .inner { padding-left: 76px; }
+  .badge { width: 52px; left: 10px; }
+  .menu .inner { padding-left: 8px; }
+  .menu a { font-size: 15px; line-height: 44px; padding: 0 10px; }
+  .subnav .inner { padding-left: 12px; flex-wrap: wrap; }
+  .content { padding: 10px 16px; }
+  .page-title { font-size: 28px; }
+  .article h2 { font-size: 32px; }
+  .coach, .merch, .row { grid-template-columns: 1fr; }
+}
+
+/* Improvements over the old site: sticky menu, phone menu, nicer cards */
+header { position: sticky; top: 0; z-index: 20; }
+.menu .links { display: flex; flex-wrap: wrap; }
+.menu-toggle { display: none; }
+.banner img, .merch img, .coach img { border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.banner:hover img { box-shadow: 0 4px 18px rgba(0,0,0,.22); }
+.content p, .content li { max-width: 72ch; }
+.coach .role + p, .coach p { max-width: none; }
+.posts a:hover { color: var(--orange-dark); padding-left: 6px; transition: padding .15s; }
+@media (max-width: 760px) {
+  header { position: static; }
+  .menu .inner { padding-left: 76px; }
+  .menu-toggle { display: block; background: none; border: 0; color: #fff; font: 600 16px "Titillium Web", sans-serif; padding: 0 12px; line-height: 44px; margin-left: auto; cursor: pointer; }
+  .menu-toggle::after { content: " ☰"; }
+  .menu .links { display: none; flex-direction: column; width: 100%; }
+  .menu .links.open { display: flex; }
+  .menu .links a { border-right: 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .badge { top: 4px; }
+}
