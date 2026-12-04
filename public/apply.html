@@ -34,26 +34,60 @@
 <h1 class="page-title">Balance Hockey Club Coaching Application</h1>
 <div class="content">
 
-<p>Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. This application helps us learn about your background, coaching philosophy, and strengths. Our team will review your submission and follow up within 5 business days.</p>
-<p>Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> or call <a href="tel:+14016806538">401-680-6538</a>.</p>
-<!-- Placeholder questions: replace with the exact ones from the SportsEngine coaching application -->
+<p><strong>Welcome to the Balance Hockey Club Coaching Application.</strong> Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. We are committed to building a positive, competitive, and development-focused environment for our athletes, and our coaches play a vital role in shaping that experience. This application helps us learn more about your background, coaching philosophy, and the unique strengths you can bring to our program.</p>
+<p>Our team will carefully review your submission and follow up within <strong>5 business days</strong>. Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a>.</p>
 <form data-form="coach_application">
+  <h3>Information</h3>
   <div class="row">
-    <label>First name<input name="first_name" required></label>
-    <label>Last name<input name="last_name" required></label>
+    <label>First Name *<input name="first_name" required autocomplete="given-name"></label>
+    <label>Last Name *<input name="last_name" required autocomplete="family-name"></label>
   </div>
   <div class="row">
-    <label>Email<input type="email" name="email" required></label>
-    <label>Phone<input type="tel" name="phone" required></label>
+    <label>Middle Initial<input name="middle_initial" maxlength="2"></label>
+    <label>Birthdate *<input type="date" name="birthdate" required></label>
   </div>
-  <label>Coaching role you're interested in
-    <select name="coaching_role"><option>Head coach</option><option>Assistant coach</option><option>Skills / skating coach</option><option>Goalie coach</option></select>
-  </label>
-  <label>Coaching experience<textarea name="experience" rows="4" required></textarea></label>
-  <label>Coaching philosophy<textarea name="philosophy" rows="4"></textarea></label>
-  <label>Availability<textarea name="availability" rows="2"></textarea></label>
-  <label>Anything else we should know?<textarea name="additional_info" rows="3"></textarea></label>
-  <label style="font-weight:400"><span><input type="checkbox" name="acknowledgment" required> I confirm the information above is accurate.</span></label>
+  <label>Address 1 *<input name="address1" required autocomplete="address-line1"></label>
+  <label>Address 2<input name="address2" autocomplete="address-line2"></label>
+  <div class="row">
+    <label>City *<input name="city" required autocomplete="address-level2"></label>
+    <label>State/Province *<select name="state" required><option value="">Select</option><option>AK</option><option>AL</option><option>AR</option><option>AZ</option><option>CA</option><option>CO</option><option>CT</option><option>DC</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>IA</option><option>ID</option><option>IL</option><option>IN</option><option>KS</option><option>KY</option><option>LA</option><option>MA</option><option>MD</option><option>ME</option><option>MI</option><option>MN</option><option>MO</option><option>MS</option><option>MT</option><option>NC</option><option>ND</option><option>NE</option><option>NH</option><option>NJ</option><option>NM</option><option>NV</option><option>NY</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option selected>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VA</option><option>VT</option><option>WA</option><option>WI</option><option>WV</option><option>WY</option><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NT</option><option>NS</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option>SK</option><option>YT</option><option>PR</option></select></label>
+  </div>
+  <div class="row">
+    <label>Zip *<input name="zip" required autocomplete="postal-code"></label>
+    <label>Contact Telephone *<input type="tel" name="phone" required autocomplete="tel"></label>
+  </div>
+  <label>Email Address *<input type="email" name="email" required autocomplete="email"></label>
+
+  <h3>Coaching Role</h3>
+  <fieldset><legend>Desired Role (select all that apply) *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="desired_role" value="Head Coach"> Head Coach</label><label class="opt"><input type="checkbox" name="desired_role" value="Assistant Coach"> Assistant Coach</label><label class="opt"><input type="checkbox" name="desired_role" value="Skills/Development Coach"> Skills/Development Coach</label><label class="opt"><input type="checkbox" name="desired_role" value="Goalie Coach"> Goalie Coach</label></div></fieldset>
+  <fieldset><legend>Age groups you prefer to work with (select all that apply) *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="age_groups" value="Mite Development"> Mite Development</label><label class="opt"><input type="checkbox" name="age_groups" value="U8"> U8</label><label class="opt"><input type="checkbox" name="age_groups" value="U10"> U10</label><label class="opt"><input type="checkbox" name="age_groups" value="U12"> U12</label><label class="opt"><input type="checkbox" name="age_groups" value="U14"> U14</label><label class="opt"><input type="checkbox" name="age_groups" value="U16"> U16</label><label class="opt"><input type="checkbox" name="age_groups" value="U19"> U19</label></div></fieldset>
+  <fieldset><legend>Preferred Skill Level (select all that apply) *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="skill_level" value="Recreational"> Recreational</label><label class="opt"><input type="checkbox" name="skill_level" value="Travel"> Travel</label><label class="opt"><input type="checkbox" name="skill_level" value="Elite"> Elite</label><label class="opt"><input type="checkbox" name="skill_level" value="Junior Varsity"> Junior Varsity</label><label class="opt"><input type="checkbox" name="skill_level" value="Varsity"> Varsity</label><label class="opt"><input type="checkbox" name="skill_level" value="Juniors"> Juniors</label></div></fieldset>
+
+  <h3>Coaching Experience</h3>
+  <label>Years of Coaching Experience *<input name="years_experience" required></label>
+  <fieldset><legend>USA Hockey CEP Level *</legend><div class="checks"><label class="opt"><input type="radio" name="usa_hockey_cep" value="None" required> None</label><label class="opt"><input type="radio" name="usa_hockey_cep" value="Level 1" required> Level 1</label><label class="opt"><input type="radio" name="usa_hockey_cep" value="Level 2" required> Level 2</label><label class="opt"><input type="radio" name="usa_hockey_cep" value="Level 3" required> Level 3</label><label class="opt"><input type="radio" name="usa_hockey_cep" value="Level 4" required> Level 4</label><label class="opt"><input type="radio" name="usa_hockey_cep" value="Level 5" required> Level 5</label></div></fieldset>
+  <fieldset><legend>Hockey Canada National Coaching Certification Program Level *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="None"> None</label><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="Coach 1"> Coach 1</label><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="Coach 2"> Coach 2</label><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="Development 1"> Development 1</label><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="High Performance 1"> High Performance 1</label><label class="opt"><input type="checkbox" name="hockey_canada_nccp" value="Instructional Stream"> Instructional Stream</label></div></fieldset>
+  <label>Additional Coaching Experience<textarea name="additional_experience" rows="3"></textarea></label>
+  <label>Relevant Playing Experience *<textarea name="playing_experience" rows="3" required></textarea></label>
+  <label>Previous Teams Coached (with years) *<textarea name="previous_teams" rows="3" required></textarea></label>
+  <label>Coaching Specialties (Skills, Defense, Goaltending, etc.)<input name="specialties"></label>
+
+  <h3>Coaching Philosophy</h3>
+  <label>Describe your coaching style or philosophy *<textarea name="philosophy" rows="4" required></textarea></label>
+  <label>What are your priorities for player development? *<textarea name="development_priorities" rows="4" required></textarea></label>
+  <label>How do you handle discipline, motivation, and team culture? *<textarea name="discipline_culture" rows="4" required></textarea></label>
+
+  <h3>Availability</h3>
+  <fieldset><legend>Availability (Days) *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="days" value="Sunday"> Sunday</label><label class="opt"><input type="checkbox" name="days" value="Monday"> Monday</label><label class="opt"><input type="checkbox" name="days" value="Tuesday"> Tuesday</label><label class="opt"><input type="checkbox" name="days" value="Wednesday"> Wednesday</label><label class="opt"><input type="checkbox" name="days" value="Thursday"> Thursday</label><label class="opt"><input type="checkbox" name="days" value="Friday"> Friday</label><label class="opt"><input type="checkbox" name="days" value="Saturday"> Saturday</label></div></fieldset>
+  <fieldset><legend>Times *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="times" value="Mornings"> Mornings</label><label class="opt"><input type="checkbox" name="times" value="Afternoons"> Afternoons</label><label class="opt"><input type="checkbox" name="times" value="Evenings"> Evenings</label></div></fieldset>
+
+  <h3>Additional Information</h3>
+  <fieldset><legend>Do you hold current First Aid/CPR Certification?</legend><div class="checks"><label class="opt"><input type="radio" name="first_aid_cpr" value="Yes"> Yes</label><label class="opt"><input type="radio" name="first_aid_cpr" value="No"> No</label></div></fieldset>
+  <fieldset><legend>Are you willing to attend coaches’ meetings and training sessions? *</legend><div class="checks"><label class="opt"><input type="radio" name="attend_meetings" value="Yes" required> Yes</label><label class="opt"><input type="radio" name="attend_meetings" value="No" required> No</label></div></fieldset>
+  <fieldset><legend>Are you willing to undergo a background check? *</legend><div class="checks"><label class="opt"><input type="radio" name="background_check" value="Yes" required> Yes</label><label class="opt"><input type="radio" name="background_check" value="No" required> No</label></div></fieldset>
+
+  <h3>Acknowledgment</h3>
+  <label>I certify that all information provided in this application is accurate. Type your full name to sign. *<input name="signature" required></label>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" type="submit">Submit application</button>
   <p class="status" role="status"></p>

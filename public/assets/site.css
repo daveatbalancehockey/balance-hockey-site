@@ -118,3 +118,12 @@ header { position: sticky; top: 0; z-index: 20; }
   .menu .links a { border-right: 0; border-top: 1px solid rgba(255,255,255,.1); }
   .badge { top: 4px; }
 }
+
+/* Form groups */
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 700; font-size: 14px; color: #444; margin-bottom: 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+label.opt { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-weight: 400; }
+label.opt input { width: auto; }
+form h3 { margin: 18px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--orange); }
+.checks.invalid legend, fieldset.invalid legend { color: #c0392b; }

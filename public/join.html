@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join Our Email List</title>
-<meta name="description" content="Join the Balance Hockey Club email list.">
+<title>Join Our Mailing List</title>
+<meta name="description" content="Join the Balance Hockey Club mailing list.">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,22 +31,33 @@
   
 </header>
 <main>
-<h1 class="page-title">Join Our Email List</h1>
+<h1 class="page-title">Join Our Mailing List</h1>
 <div class="content">
 
 <p>Get updates on programs, tryouts, and club news.</p>
 <form data-form="mailing_list">
   <div class="row">
-    <label>First name<input name="first_name" required autocomplete="given-name"></label>
-    <label>Last name<input name="last_name" required autocomplete="family-name"></label>
+    <label>Parent/Guardian First Name *<input name="first_name" required autocomplete="given-name"></label>
+    <label>Parent/Guardian Last Name *<input name="last_name" required autocomplete="family-name"></label>
   </div>
-  <label>Email<input type="email" name="email" required autocomplete="email"></label>
-  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-  <label>I am a…
-    <select name="role"><option value="parent">Parent / guardian</option><option value="player">Player</option><option value="other">Other</option></select>
-  </label>
+  <div class="row">
+    <label>Player First Name *<input name="player_first_name" required></label>
+    <label>Player Last Name *<input name="player_last_name" required></label>
+  </div>
+  <div class="row">
+    <label>Player Birth Year *
+      <select name="player_birth_year" required><option value="">Make Selection</option><option>U18</option><option>U16</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020 and Younger</option></select>
+    </label>
+    <label>Current Team *<input name="current_team" required></label>
+  </div>
+  <fieldset><legend>What programs are you interested in? *</legend><div class="checks" data-required="1"><label class="opt"><input type="checkbox" name="programs" value="Mite Development"> Mite Development</label><label class="opt"><input type="checkbox" name="programs" value="Skills Programs"> Skills Programs</label><label class="opt"><input type="checkbox" name="programs" value="Spring Summer Teams"> Spring Summer Teams</label><label class="opt"><input type="checkbox" name="programs" value="Coaching Opportunities"> Coaching Opportunities</label><label class="opt"><input type="checkbox" name="programs" value="General Information"> General Information</label></div></fieldset>
+  <label>Instagram handle (needed for the Pure Hockey giveaway)<input name="instagram"></label>
+  <div class="row">
+    <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+  </div>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn" type="submit">Sign me up</button>
+  <button class="btn" type="submit">Join the list</button>
   <p class="status" role="status"></p>
 </form>
 

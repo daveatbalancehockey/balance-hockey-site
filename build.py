@@ -327,47 +327,116 @@ page("/merch", "Merch Shop", "Merch", f"""
 </div>
 """)
 
-# ---------------------------------------------------------------- Forms (replace the SportsEngine registration forms)
+# ---------------------------------------------------------------- Forms (same questions as the SportsEngine registration forms)
 HONEYPOT = '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
-page("/join", "Join Our Email List", "Home", f"""
+
+
+def checks(name, options, required=False):
+    req = ' data-required="1"' if required else ""
+    boxes = "".join(f'<label class="opt"><input type="checkbox" name="{name}" value="{o}"> {o}</label>' for o in options)
+    return f'<div class="checks"{req}>{boxes}</div>'
+
+
+def radios(name, options, required=False):
+    req = " required" if required else ""
+    return '<div class="checks">' + "".join(
+        f'<label class="opt"><input type="radio" name="{name}" value="{o}"{req}> {o}</label>' for o in options
+    ) + "</div>"
+
+
+def group(legend, inner, required=False):
+    star = " *" if required else ""
+    return f'<fieldset><legend>{legend}{star}</legend>{inner}</fieldset>'
+
+
+BIRTH_YEARS = ["U18", "U16"] + [str(y) for y in range(2010, 2020)] + ["2020 and Younger"]
+
+page("/join", "Join Our Mailing List", "Home", f"""
 <p>Get updates on programs, tryouts, and club news.</p>
 <form data-form="mailing_list">
   <div class="row">
-    <label>First name<input name="first_name" required autocomplete="given-name"></label>
-    <label>Last name<input name="last_name" required autocomplete="family-name"></label>
+    <label>Parent/Guardian First Name *<input name="first_name" required autocomplete="given-name"></label>
+    <label>Parent/Guardian Last Name *<input name="last_name" required autocomplete="family-name"></label>
   </div>
-  <label>Email<input type="email" name="email" required autocomplete="email"></label>
-  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-  <label>I am a…
-    <select name="role"><option value="parent">Parent / guardian</option><option value="player">Player</option><option value="other">Other</option></select>
-  </label>
+  <div class="row">
+    <label>Player First Name *<input name="player_first_name" required></label>
+    <label>Player Last Name *<input name="player_last_name" required></label>
+  </div>
+  <div class="row">
+    <label>Player Birth Year *
+      <select name="player_birth_year" required><option value="">Make Selection</option>{"".join(f"<option>{y}</option>" for y in BIRTH_YEARS)}</select>
+    </label>
+    <label>Current Team *<input name="current_team" required></label>
+  </div>
+  {group("What programs are you interested in?", checks("programs", ["Mite Development", "Skills Programs", "Spring Summer Teams", "Coaching Opportunities", "General Information"], True), True)}
+  <label>Instagram handle (needed for the Pure Hockey giveaway)<input name="instagram"></label>
+  <div class="row">
+    <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+  </div>
   {HONEYPOT}
-  <button class="btn" type="submit">Sign me up</button>
+  <button class="btn" type="submit">Join the list</button>
   <p class="status" role="status"></p>
 </form>
-""", description="Join the Balance Hockey Club email list.")
+""", description="Join the Balance Hockey Club mailing list.")
+
+STATES = "AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY AB BC MB NB NL NT NS NU ON PE QC SK YT PR".split()
 
 page("/apply", "Balance Hockey Club Coaching Application", "Coaching", f"""
-<p>Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. This application helps us learn about your background, coaching philosophy, and strengths. Our team will review your submission and follow up within 5 business days.</p>
-<p>Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> or call <a href="tel:+14016806538">401-680-6538</a>.</p>
-<!-- Placeholder questions: replace with the exact ones from the SportsEngine coaching application -->
+<p><strong>Welcome to the Balance Hockey Club Coaching Application.</strong> Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. We are committed to building a positive, competitive, and development-focused environment for our athletes, and our coaches play a vital role in shaping that experience. This application helps us learn more about your background, coaching philosophy, and the unique strengths you can bring to our program.</p>
+<p>Our team will carefully review your submission and follow up within <strong>5 business days</strong>. Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a>.</p>
 <form data-form="coach_application">
+  <h3>Information</h3>
   <div class="row">
-    <label>First name<input name="first_name" required></label>
-    <label>Last name<input name="last_name" required></label>
+    <label>First Name *<input name="first_name" required autocomplete="given-name"></label>
+    <label>Last Name *<input name="last_name" required autocomplete="family-name"></label>
   </div>
   <div class="row">
-    <label>Email<input type="email" name="email" required></label>
-    <label>Phone<input type="tel" name="phone" required></label>
+    <label>Middle Initial<input name="middle_initial" maxlength="2"></label>
+    <label>Birthdate *<input type="date" name="birthdate" required></label>
   </div>
-  <label>Coaching role you're interested in
-    <select name="coaching_role"><option>Head coach</option><option>Assistant coach</option><option>Skills / skating coach</option><option>Goalie coach</option></select>
-  </label>
-  <label>Coaching experience<textarea name="experience" rows="4" required></textarea></label>
-  <label>Coaching philosophy<textarea name="philosophy" rows="4"></textarea></label>
-  <label>Availability<textarea name="availability" rows="2"></textarea></label>
-  <label>Anything else we should know?<textarea name="additional_info" rows="3"></textarea></label>
-  <label style="font-weight:400"><span><input type="checkbox" name="acknowledgment" required> I confirm the information above is accurate.</span></label>
+  <label>Address 1 *<input name="address1" required autocomplete="address-line1"></label>
+  <label>Address 2<input name="address2" autocomplete="address-line2"></label>
+  <div class="row">
+    <label>City *<input name="city" required autocomplete="address-level2"></label>
+    <label>State/Province *<select name="state" required><option value="">Select</option>{"".join(f'<option{" selected" if s == "RI" else ""}>{s}</option>' for s in STATES)}</select></label>
+  </div>
+  <div class="row">
+    <label>Zip *<input name="zip" required autocomplete="postal-code"></label>
+    <label>Contact Telephone *<input type="tel" name="phone" required autocomplete="tel"></label>
+  </div>
+  <label>Email Address *<input type="email" name="email" required autocomplete="email"></label>
+
+  <h3>Coaching Role</h3>
+  {group("Desired Role (select all that apply)", checks("desired_role", ["Head Coach", "Assistant Coach", "Skills/Development Coach", "Goalie Coach"], True), True)}
+  {group("Age groups you prefer to work with (select all that apply)", checks("age_groups", ["Mite Development", "U8", "U10", "U12", "U14", "U16", "U19"], True), True)}
+  {group("Preferred Skill Level (select all that apply)", checks("skill_level", ["Recreational", "Travel", "Elite", "Junior Varsity", "Varsity", "Juniors"], True), True)}
+
+  <h3>Coaching Experience</h3>
+  <label>Years of Coaching Experience *<input name="years_experience" required></label>
+  {group("USA Hockey CEP Level", radios("usa_hockey_cep", ["None", "Level 1", "Level 2", "Level 3", "Level 4", "Level 5"], True), True)}
+  {group("Hockey Canada National Coaching Certification Program Level", checks("hockey_canada_nccp", ["None", "Coach 1", "Coach 2", "Development 1", "High Performance 1", "Instructional Stream"], True), True)}
+  <label>Additional Coaching Experience<textarea name="additional_experience" rows="3"></textarea></label>
+  <label>Relevant Playing Experience *<textarea name="playing_experience" rows="3" required></textarea></label>
+  <label>Previous Teams Coached (with years) *<textarea name="previous_teams" rows="3" required></textarea></label>
+  <label>Coaching Specialties (Skills, Defense, Goaltending, etc.)<input name="specialties"></label>
+
+  <h3>Coaching Philosophy</h3>
+  <label>Describe your coaching style or philosophy *<textarea name="philosophy" rows="4" required></textarea></label>
+  <label>What are your priorities for player development? *<textarea name="development_priorities" rows="4" required></textarea></label>
+  <label>How do you handle discipline, motivation, and team culture? *<textarea name="discipline_culture" rows="4" required></textarea></label>
+
+  <h3>Availability</h3>
+  {group("Availability (Days)", checks("days", ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], True), True)}
+  {group("Times", checks("times", ["Mornings", "Afternoons", "Evenings"], True), True)}
+
+  <h3>Additional Information</h3>
+  {group("Do you hold current First Aid/CPR Certification?", radios("first_aid_cpr", ["Yes", "No"]))}
+  {group("Are you willing to attend coaches’ meetings and training sessions?", radios("attend_meetings", ["Yes", "No"], True), True)}
+  {group("Are you willing to undergo a background check?", radios("background_check", ["Yes", "No"], True), True)}
+
+  <h3>Acknowledgment</h3>
+  <label>I certify that all information provided in this application is accurate. Type your full name to sign. *<input name="signature" required></label>
   {HONEYPOT}
   <button class="btn" type="submit">Submit application</button>
   <p class="status" role="status"></p>
