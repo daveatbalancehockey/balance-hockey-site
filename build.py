@@ -112,7 +112,7 @@ def page(path, title, section, body, sub=None, show_title=True, description=None
 # ---------------------------------------------------------------- Home
 page("/", "Balance Hockey Club of Rhode Island", "Home", f"""
 {banner("banner_mk", "Together for high impact summer programs", "/mk10")}
-{banner("banner_home2", "Balance Hockey Club")}
+{banner("banner_home2", "Safety and Success: why professional coaching matters", "/professional-coaching")}
 <a class="btn" href="/join">Register: Join Our Mailing List</a>
 <h3>BALANCE HOCKEY CLUB</h3>
 <p>Rhode Island's most dynamic Ice Hockey Program. Experience the Balance Hockey way! A program that offers exclusive professional coaching, incredible opportunities to excel, and a unique platform to develop skills, forge connections, and achieve success in an inspiring and supportive environment.</p>
