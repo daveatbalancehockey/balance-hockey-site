@@ -1,0 +1,29 @@
+# One-time copy of the images and PDFs the site still loads from SportsEngine's CDN.
+# Run from the Actions tab (or it runs once when this file changes). Files land in public/assets/media/.
+name: Copy images off SportsEngine
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/import-images.yml', 'import-urls.txt']
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p public/assets/media
+          while read -r url; do
+            [ -z "$url" ] && continue
+            curl -fsSL --retry 3 "$url" -o "public/assets/media/$(basename "$url")" || echo "::warning::failed $url"
+          done < import-urls.txt
+          ls -la public/assets/media
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/media
+          git commit -m "Copy images and PDFs from SportsEngine CDN" || echo "nothing new"
+          git push
