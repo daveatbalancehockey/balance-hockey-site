@@ -3,37 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join Our Mailing List</title>
+<title>Join Our Mailing List · Balance Hockey Club</title>
 <meta name="description" content="Join the Balance Hockey Club mailing list.">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header>
-  <div class="topbar"><div class="inner">
-    <a href="/"><img class="badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island"></a>
-    <a class="name" href="/">Balance Hockey Club of Rhode Island</a>
-  </div></div>
-  <nav class="menu"><div class="inner">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
-      <div class="links" id="menu-links">
-      <a href="/" class=on>Home</a>
-      <a href="/about">About</a>
-      <a href="/programs">Programs</a>
-      <a href="/coaching">Coaching</a>
-      <a href="/parents-corner">Parent's Corner</a>
-      <a href="/merch">Merch</a>
-      </div>
-  </div></nav>
-  
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/badge.png" alt=""><span>Balance<small>Hockey Club · RI</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><span></span></button>
+    <nav class="links" id="menu-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/programs">Programs</a>
+        <a href="/coaching">Coaching</a>
+        <a href="/parents-corner">Parent's Corner</a>
+        <a href="/merch">Merch</a>
+        <a class="cta" href="/join">Join the list</a>
+    </nav>
+  </div>
 </header>
 <main>
-<h1 class="page-title">Join Our Mailing List</h1>
-<div class="content">
-
+<section class="page-hero"><div class="wrap"><p class="kicker">Stay in the loop</p><h1>Join Our Mailing List</h1></div></section>
+<div class="wrap content">
 <p>Get updates on programs, tryouts, and club news.</p>
 <form data-form="mailing_list">
   <div class="row">
@@ -57,15 +54,19 @@
     <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
   </div>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn" type="submit">Join the list</button>
+  <button class="button" type="submit">Join the list</button>
   <p class="status" role="status"></p>
 </form>
-
 </div>
 </main>
-<footer>
-  <span>© <span class="yr">2026</span> Balance Hockey Club of Rhode Island · <a href="tel:+14012919803">401-291-9803</a></span>
-  <span><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> · <a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div><img src="/assets/badge.png" alt="" class="f-badge"><p>Rhode Island's most dynamic ice hockey program.</p></div>
+    <div><h4>Explore</h4><a href="/about">About</a><a href="/programs">Programs</a><a href="/coaching">Coaching</a><a href="/parents-corner">Parent's Corner</a><a href="/merch">Merch</a></div>
+    <div><h4>Get involved</h4><a href="/join">Join the mailing list</a><a href="/apply">Coach with us</a><a href="https://cottonbureau.com/people/balance-hockey-club-of-rhode-island" target="_blank" rel="noopener">Shop merch</a></div>
+    <div><h4>Contact</h4><a href="tel:+14012919803">401-291-9803</a><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a><a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></div>
+  </div>
+  <div class="wrap legal">© <span class="yr">2026</span> Balance Hockey Club of Rhode Island</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

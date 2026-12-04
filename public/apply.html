@@ -3,37 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balance Hockey Club Coaching Application</title>
+<title>Balance Hockey Club Coaching Application · Balance Hockey Club</title>
 <meta name="description" content="Apply to coach with Balance Hockey Club.">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header>
-  <div class="topbar"><div class="inner">
-    <a href="/"><img class="badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island"></a>
-    <a class="name" href="/">Balance Hockey Club of Rhode Island</a>
-  </div></div>
-  <nav class="menu"><div class="inner">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
-      <div class="links" id="menu-links">
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/programs">Programs</a>
-      <a href="/coaching" class=on>Coaching</a>
-      <a href="/parents-corner">Parent's Corner</a>
-      <a href="/merch">Merch</a>
-      </div>
-  </div></nav>
-  
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/badge.png" alt=""><span>Balance<small>Hockey Club · RI</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><span></span></button>
+    <nav class="links" id="menu-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/programs">Programs</a>
+        <a href="/coaching" class=on>Coaching</a>
+        <a href="/parents-corner">Parent's Corner</a>
+        <a href="/merch">Merch</a>
+        <a class="cta" href="/join">Join the list</a>
+    </nav>
+  </div>
 </header>
 <main>
-<h1 class="page-title">Balance Hockey Club Coaching Application</h1>
-<div class="content">
-
+<section class="page-hero"><div class="wrap"><p class="kicker">Coach with us</p><h1>Balance Hockey Club Coaching Application</h1></div></section>
+<div class="wrap content">
 <p><strong>Welcome to the Balance Hockey Club Coaching Application.</strong> Thank you for your interest in working with Balance Hockey Club as a member of our coaching group. We are committed to building a positive, competitive, and development-focused environment for our athletes, and our coaches play a vital role in shaping that experience. This application helps us learn more about your background, coaching philosophy, and the unique strengths you can bring to our program.</p>
 <p>Our team will carefully review your submission and follow up within <strong>5 business days</strong>. Questions? Email <a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a>.</p>
 <form data-form="coach_application">
@@ -89,15 +86,19 @@
   <h3>Acknowledgment</h3>
   <label>I certify that all information provided in this application is accurate. Type your full name to sign. *<input name="signature" required></label>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn" type="submit">Submit application</button>
+  <button class="button" type="submit">Submit application</button>
   <p class="status" role="status"></p>
 </form>
-
 </div>
 </main>
-<footer>
-  <span>© <span class="yr">2026</span> Balance Hockey Club of Rhode Island · <a href="tel:+14012919803">401-291-9803</a></span>
-  <span><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> · <a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div><img src="/assets/badge.png" alt="" class="f-badge"><p>Rhode Island's most dynamic ice hockey program.</p></div>
+    <div><h4>Explore</h4><a href="/about">About</a><a href="/programs">Programs</a><a href="/coaching">Coaching</a><a href="/parents-corner">Parent's Corner</a><a href="/merch">Merch</a></div>
+    <div><h4>Get involved</h4><a href="/join">Join the mailing list</a><a href="/apply">Coach with us</a><a href="https://cottonbureau.com/people/balance-hockey-club-of-rhode-island" target="_blank" rel="noopener">Shop merch</a></div>
+    <div><h4>Contact</h4><a href="tel:+14012919803">401-291-9803</a><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a><a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></div>
+  </div>
+  <div class="wrap legal">© <span class="yr">2026</span> Balance Hockey Club of Rhode Island</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

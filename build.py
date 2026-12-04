@@ -51,55 +51,59 @@ def banner(key, alt="", href=None):
     return f'<a class="banner" href="{href}">{inner}</a>' if href else f'<div class="banner">{inner}</div>'
 
 
-def page(path, title, section, body, sub=None, show_title=True, description=None):
-    nav = "\n      ".join(
+def page(path, title, section, body, sub=None, show_title=True, description=None, kicker=None):
+    nav = "\n        ".join(
         f'<a href="{h}"{" class=on" if n == section else ""}>{n}</a>' for n, h in NAV
     )
     subnav = ""
     if section in SUBNAV:
-        links = "".join(
-            f'<a href="{h}"{" class=on" if n == sub else ""}>{n}</a>' for n, h in SUBNAV[section]
-        )
         parent_href = dict(NAV)[section]
-        subnav = f'<div class="subnav"><div class="inner"><a class="parent" href="{parent_href}" style="color:#555;padding:0">{section}</a>{links}</div></div>'
-    heading = f'<h1 class="page-title">{title}</h1>' if show_title else ""
+        tabs = [(section if section != "Parent's Corner" else "The Balance Blog", parent_href)] + SUBNAV[section]
+        subnav = '<nav class="tabs">' + "".join(
+            f'<a href="{h}"{" class=on" if (n == sub or (sub is None and h == parent_href)) else ""}>{n}</a>' for n, h in tabs
+        ) + "</nav>"
+    heading = ""
+    if show_title:
+        k = f'<p class="kicker">{kicker or section}</p>' if section != "Home" or kicker else ""
+        heading = f'<section class="page-hero"><div class="wrap">{k}<h1>{title}</h1>{subnav}</div></section>'
     desc = description or "Balance Hockey Club of Rhode Island: Rhode Island's most dynamic ice hockey program."
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{title}{"" if path == "/" else " · Balance Hockey Club"}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header>
-  <div class="topbar"><div class="inner">
-    <a href="/"><img class="badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island"></a>
-    <a class="name" href="/">Balance Hockey Club of Rhode Island</a>
-  </div></div>
-  <nav class="menu"><div class="inner">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
-      <div class="links" id="menu-links">
-      {nav}
-      </div>
-  </div></nav>
-  {subnav}
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/badge.png" alt=""><span>Balance<small>Hockey Club · RI</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><span></span></button>
+    <nav class="links" id="menu-links">
+        {nav}
+        <a class="cta" href="/join">Join the list</a>
+    </nav>
+  </div>
 </header>
 <main>
 {heading}
-<div class="content">
-{body}
-</div>
+{f'<div class="wrap content">{body}</div>' if show_title else body}
 </main>
-<footer>
-  <span>© <span class="yr">2026</span> Balance Hockey Club of Rhode Island · <a href="tel:+14012919803">401-291-9803</a></span>
-  <span><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a> · <a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></span>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div><img src="/assets/badge.png" alt="" class="f-badge"><p>Rhode Island's most dynamic ice hockey program.</p></div>
+    <div><h4>Explore</h4>{"".join(f'<a href="{h}">{n}</a>' for n, h in NAV[1:])}</div>
+    <div><h4>Get involved</h4><a href="/join">Join the mailing list</a><a href="/apply">Coach with us</a><a href="https://cottonbureau.com/people/balance-hockey-club-of-rhode-island" target="_blank" rel="noopener">Shop merch</a></div>
+    <div><h4>Contact</h4><a href="tel:+14012919803">401-291-9803</a><a href="mailto:info@balancehockeyclub.com">info@balancehockeyclub.com</a><a href="https://twitter.com/BalanceHockeyRI">@BalanceHockeyRI</a></div>
+  </div>
+  <div class="wrap legal">© <span class="yr">2026</span> Balance Hockey Club of Rhode Island</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
@@ -110,59 +114,120 @@ def page(path, title, section, body, sub=None, show_title=True, description=None
 
 
 # ---------------------------------------------------------------- Home
+COACHES = [
+    ("klann", "Jeremiah Klann", "Director of Hockey Operations", "Former UHL pro and NCAA coach with a national reputation as a skills coach."),
+    ("chase", "Chase Hatcher", "Director of Player Development", "OHL (London Knights, Peterborough Petes), USHL, and pro hockey in Germany and France."),
+    ("kelton", "Kelton Hatcher", "Director of Defensive Tactics", "Four seasons and 150+ games in the OHL with the Sarnia Sting, then U Sports with Ontario Tech."),
+]
 page("/", "Balance Hockey Club of Rhode Island", "Home", f"""
-{banner("banner_mk", "Together for high impact summer programs", "/mk10")}
-{banner("banner_home2", "Safety and Success: why professional coaching matters", "/professional-coaching")}
-<a class="btn" href="/join">Register: Join Our Mailing List</a>
-<h3>BALANCE HOCKEY CLUB</h3>
-<p>Rhode Island's most dynamic Ice Hockey Program. Experience the Balance Hockey way! A program that offers exclusive professional coaching, incredible opportunities to excel, and a unique platform to develop skills, forge connections, and achieve success in an inspiring and supportive environment.</p>
-<h3>INTERESTED IN WORKING WITH BALANCE HOCKEY CLUB?</h3>
-<p>Passionate about developing young athletes and sharing your love for the game? Balance Hockey Club is growing, and we’re looking for enthusiastic, knowledgeable ice hockey coaches to partner with!</p>
-<p>If you bring energy, leadership, and a commitment to helping players reach their full potential, we want to hear from you.</p>
-<p>Work with us and make an impact—on and off the ice.</p>
-<p>Apply today or message us for more details!</p>
-<a class="btn" href="/apply">Register: Coaching Application</a>
-<hr class="dots">
-<h3>Contact Us</h3>
-<p><strong>Balance Hockey Club</strong><br>Phone: <a href="tel:+14012919803">401-291-9803</a></p>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Balance Hockey Club · Rhode Island</p>
+      <h1>Rhode Island's most dynamic ice hockey program.</h1>
+      <p class="lede">Exclusive professional coaching, incredible opportunities to excel, and a supportive environment where players develop skills, forge connections and achieve success.</p>
+      <div class="actions"><a class="button" href="/programs">Explore programs</a><a class="button ghost" href="/join">Join the mailing list</a></div>
+    </div>
+    <img class="hero-badge" src="/assets/badge.png" alt="Balance Hockey Club of Rhode Island badge">
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="feature">
+    <a href="/mk10" class="feature-img">{img("banner_mk", "Together for high impact summer programs")}</a>
+    <div>
+      <p class="kicker">2026 Spring &amp; Summer</p>
+      <h2>High Impact Summer Programs</h2>
+      <p>Balance Hockey Club and MK10 Skills are teaming up for clinics, 3v3 and 5v5 programs this spring and summer.</p>
+      <a class="button" href="/mk10">See the programs</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <p class="kicker">The Balance difference</p>
+    <h2>Professional coaches. No parent volunteers.</h2>
+    <div class="cards three">
+      <div class="card"><span class="num">01</span><h3>Professional coaching</h3><p>OHL, NCAA, European pro and prep school experience on every bench.</p></div>
+      <div class="card"><span class="num">02</span><h3>Development first</h3><p>Individual skill work, hockey IQ and confidence, built drill by drill.</p></div>
+      <div class="card"><span class="num">03</span><h3>A network of opportunity</h3><p>Relationships with prep schools, D1 and D3 programs, juniors and former NHL players.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><div><p class="kicker">Leadership</p><h2>Meet the coaches</h2></div><a class="more" href="/coaching">All coaching bios →</a></div>
+  <div class="cards three">
+    {"".join(f'<a class="person" href="/coaching#{k}">{img(k, n)}<div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></div></a>' for k, n, r, b in COACHES)}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="split">
+    <a href="/professional-coaching" class="feature-img">{img("banner_home2", "Safety and success")}</a>
+    <div>
+      <p class="kicker">Parent's Corner</p>
+      <h2>Why professional coaching is non-negotiable</h2>
+      <p>Safety and skill development aren't separate goals. Read how expert coaching keeps young players safer while making them better.</p>
+      <a class="button ghost dark" href="/professional-coaching">Read the article</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Interested in coaching with Balance?</h2>
+      <p>We're growing and looking for enthusiastic, knowledgeable ice hockey coaches. If you bring energy, leadership and a commitment to helping players reach their potential, we want to hear from you.</p>
+    </div>
+    <a class="button light" href="/apply">Apply to coach</a>
+  </div>
+</section>
 """, show_title=False)
 
 # ---------------------------------------------------------------- About
 page("/about", "About Us", "About", f"""
-{img("about", "Youth hockey players on the ice")}
-<h3>BALANCE HOCKEY CLUB</h3>
+<div class="article">
+{img("about", "Youth hockey players on the ice", "lead-img")}
+<h3>Balance Hockey Club</h3>
 <p>Balance Hockey Club is more than just a sports program—it’s a dynamic community designed to help players unlock their full potential both on and off the ice. With a focus on individual skill development, our program emphasizes building confidence, teaching hockey IQ, and fostering a deep understanding of the game. Every drill, scrimmage, and practice session is crafted to push players beyond their limits while celebrating personal growth and achievements. But we’re not just about individual excellence; at Balance Hockey Club, team success is rooted in camaraderie and unity. Players learn the value of collaboration, respect, and trust, forging bonds that last far beyond the rink. Our experienced professional coaches are dedicated mentors who inspire, guide, and challenge athletes to become leaders on their teams and in their communities. Whether you’re dreaming of going pro or simply seeking a place to grow your skills and passion, Balance Hockey Club offers an inclusive, high-energy environment that cultivates excellence. Join us and experience the thrill of discovering your potential, the joy of mastering the game, and the pride of being part of a championship program.</p>
-<h3>THE BALANCE HOCKEY CLUB DIFFERENCE</h3>
+<h3>The Balance Hockey Club difference</h3>
 <p>What sets Balance Hockey Club apart is the exceptional caliber of our coaching staff. Comprised of award-winning members of the OHL, professional European hockey leagues, former collegiate players, professional skills coaches, prep school coaches, and current college coaches, our team represents the pinnacle of expertise and experience. Unlike other programs, we have a coaching staff that does not consist of parent volunteers. Instead, each coach is a dedicated professional, deeply committed to nurturing the next generation of athletes. Their unmatched insights and passion for ice hockey ensure that every player receives world-class guidance tailored to their development. At Balance Hockey Club, we’re proud to offer a program where players are coached by proven leaders who know what it takes to excel at the highest levels of the game.</p>
-<h3>A NETWORK OF OPPORTUNITY:</h3>
+<h3>A network of opportunity</h3>
 <p>Maintaining professional relationships with Private School, Division I and Division III coaches, Junior Programs, and past NHL players is a cornerstone of Balance Hockey Club’s success, in placing players at the next level. These connections provide invaluable opportunities for our players, from recruitment pathways to mentorship. By fostering respect and collaboration, we ensure our athletes benefit from a network of professional expertise.</p>
+</div>
 """)
 
 # ---------------------------------------------------------------- Programs
 page("/programs", "Programs", "Programs", f"""
 <h3>2026 Spring and Summer Programs:</h3>
-{banner("banner_mk", "MK10 and Balance summer programs", "/mk10")}
-<a class="btn center" href="/mk10">Click the link</a>
+<div class="feature">
+  <a href="/mk10" class="feature-img">{img("banner_mk", "MK10 and Balance summer programs")}</a>
+  <div><h2>MK10 Skills Programs</h2><p>Clinics, 3v3 and 5v5 programs run with MK10 Skills this spring and summer.</p><a class="button" href="/mk10">View MK10 programs</a></div>
+</div>
 """)
 
 page("/mk10", "MK10 Skills Programs", "Programs", f"""
+<div class="cards three tiles">
 {banner("clinic", "High Impact Clinic")}
 {banner("3v3", "3v3")}
 {banner("5v5", "5v5")}
+</div>
+<p class="note">Questions about a program? <a href="mailto:info@balancehockeyclub.com">Email us</a> or <a href="/join">join the mailing list</a> for updates.</p>
 """, sub="MK10")
 
 # ---------------------------------------------------------------- Coaching
 def coach(key, name, role, bio):
-    return f"""<div class="coach">
+    return f"""<div class="coach" id="{key}">
   <div>{img(key, name)}</div>
   <div><h3>{name}</h3><p class="role">{role}</p><p>{bio}</p></div>
 </div>
-<hr class="dots">"""
+"""
 
 
 page("/coaching", "Coaching Leadership at Balance Hockey Club", "Coaching", f"""
-<a class="btn center" href="/apply">Register: Coaching Application</a>
-<hr class="dots">
+<div class="callout"><div><h3>Want to join the staff?</h3><p>We're looking for professional coaches who love developing players.</p></div><a class="button" href="/apply">Apply to coach</a></div>
 {coach("klann", "Jeremiah Klann", "Director of Hockey Operations",
  "Jeremiah played professional hockey in the United Hockey League and coached within the NCAA. He was mentored by Red Gendron, Todd Brost, and learned from David Hakstol. These coaches helped to develop his style and teaching philosophy. Through these mentorships he developed a national reputation as a skills coach. As an expert in skill development using his background in Sports Physiology and Physics, former NHL players Teemu Selänne, Tim Sweeney and Darien Hatcher, entrusted him with the skill development of their family members. His approach to skill development is not exclusive to older players. He has worked with players at the Learn to Skate level through professional. What is exclusive to his approach is the success. He has placed dozens of players in New England Prep Schools, Juniors, and European professional teams.")}
 {coach("chase", "Chase Hatcher", "Director of Player Development",
@@ -180,7 +245,7 @@ POSTS = [
     ("The Foundation of Greatness: Why Skating is the Most Important Skill", "/assets/media/the-foundation-of-greatness-why-skating-is-the-most-important-skill-in-youth-hockey-development.pdf"),
 ]
 page("/parents-corner", "The Balance Blog", "Parent's Corner", '<div class="posts">\n'
-     + "\n".join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in POSTS)
+     + "\n".join(f'<a href="{u}" target="_blank" rel="noopener"><span class="tag">PDF guide</span>{t}<span class="go">Read →</span></a>' for t, u in POSTS)
      + "\n</div>")
 
 page("/professional-coaching", "Professional Coaching is Non-Negotiable", "Parent's Corner", f"""<div class="article">
@@ -319,11 +384,11 @@ page("/learn-to-play", "Learn to Play the Balance Way", "Parent's Corner", f"""<
 # ---------------------------------------------------------------- Merch
 STORE = "https://cottonbureau.com/people/balance-hockey-club-of-rhode-island"
 page("/merch", "Merch Shop", "Merch", f"""
-<a class="btn" href="{STORE}" target="_blank" rel="noopener">Direct link to merch store!!!!</a>
+<p class="lede-dark">Gear up in Balance colors. Everything ships from our Cotton Bureau store.</p><a class="button" href="{STORE}" target="_blank" rel="noopener">Visit the merch store</a>
 <div class="merch">
-  <div><a class="btn" href="https://cottonbureau.com/p/9TAPGR/shirt/balance-hockey-t-shirt" target="_blank" rel="noopener">Shirt order link!!!</a>{img("tshirt", "Balance Hockey t-shirt")}</div>
-  <div><a class="btn" href="https://cottonbureau.com/p/K3VJ6Y/phonecase/balance-your-phone" target="_blank" rel="noopener">Phone case order link</a>{img("phone", "Balance Hockey phone case")}</div>
-  <div><a class="btn" href="https://cottonbureau.com/p/9TAPGR/shirt/balance-hockey-t-shirt" target="_blank" rel="noopener">Hoodie order link</a>{img("hoodie", "Balance Hockey hoodie")}</div>
+  <div><a class="button" href="https://cottonbureau.com/p/9TAPGR/shirt/balance-hockey-t-shirt" target="_blank" rel="noopener">Order the t-shirt</a>{img("tshirt", "Balance Hockey t-shirt")}</div>
+  <div><a class="button" href="https://cottonbureau.com/p/K3VJ6Y/phonecase/balance-your-phone" target="_blank" rel="noopener">Order the phone case</a>{img("phone", "Balance Hockey phone case")}</div>
+  <div><a class="button" href="https://cottonbureau.com/p/9TAPGR/shirt/balance-hockey-t-shirt" target="_blank" rel="noopener">Order the hoodie</a>{img("hoodie", "Balance Hockey hoodie")}</div>
 </div>
 """)
 
@@ -351,7 +416,7 @@ def group(legend, inner, required=False):
 
 BIRTH_YEARS = ["U18", "U16"] + [str(y) for y in range(2010, 2020)] + ["2020 and Younger"]
 
-page("/join", "Join Our Mailing List", "Home", f"""
+page("/join", "Join Our Mailing List", "Join", f"""
 <p>Get updates on programs, tryouts, and club news.</p>
 <form data-form="mailing_list">
   <div class="row">
@@ -375,10 +440,10 @@ page("/join", "Join Our Mailing List", "Home", f"""
     <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
   </div>
   {HONEYPOT}
-  <button class="btn" type="submit">Join the list</button>
+  <button class="button" type="submit">Join the list</button>
   <p class="status" role="status"></p>
 </form>
-""", description="Join the Balance Hockey Club mailing list.")
+""", description="Join the Balance Hockey Club mailing list.", kicker="Stay in the loop")
 
 STATES = "AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY AB BC MB NB NL NT NS NU ON PE QC SK YT PR".split()
 
@@ -438,9 +503,9 @@ page("/apply", "Balance Hockey Club Coaching Application", "Coaching", f"""
   <h3>Acknowledgment</h3>
   <label>I certify that all information provided in this application is accurate. Type your full name to sign. *<input name="signature" required></label>
   {HONEYPOT}
-  <button class="btn" type="submit">Submit application</button>
+  <button class="button" type="submit">Submit application</button>
   <p class="status" role="status"></p>
 </form>
-""", description="Apply to coach with Balance Hockey Club.")
+""", description="Apply to coach with Balance Hockey Club.", kicker="Coach with us")
 
 print("built", len(list(Path("public").glob("*.html"))), "pages")
